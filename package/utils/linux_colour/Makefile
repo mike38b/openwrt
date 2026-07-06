@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2025 httpstorm.com
+# Copyright (C) 2026 httpstorm.com
 #
 # This is free software, licensed under the GNU General Public License v2.
 # See /LICENSE for more information.
@@ -21,10 +21,10 @@ PKG_MAINTAINER:=Georgi Valkov <gvalkov@gmail.com>
 PKG_LICENSE:=GPL-2.0
 
 ifeq (,$(findstring apple,$(shell $(COMPILE.cpp) --version)))
-# Linux
+	# Linux
 	USE_SOURCE_DIR:=~/g/Linux/$(PKG_NAME)
 else
-# macOS
+	# macOS
 	USE_SOURCE_DIR:=~/Documents/vs-projects/Linux/$(PKG_NAME)
 endif
 
@@ -44,20 +44,6 @@ endef
 
 define Build/Configure
 endef
-
-# -fno-exceptions: prevents undefined reference to _Unwind_Resume, __gxx_personality_v0
-# test: -fno-rtti -fno-exceptions
-TARGET_CPPFLAGS:= \
-	$(TARGET_CPPFLAGS) -fno-exceptions \
-	-D_GNU_SOURCE -DEMBEDDED=1 -DOPENWRT=1 -D__OPENWRT__=1
-
-# -nodefaultlibs: prevents missing dependencies on libstdc++.so.6
-# -lc: prevents undefined reference to printf and many others, when -nodefaultlibs is used
-# test: -nodefaultlibs -lgcc -lc -uClibc++ -pthread
-MAKE_FLAGS += \
-	CFLAGS="$(TARGET_CPPFLAGS) $(TARGET_CFLAGS) -ffunction-sections -fdata-sections" \
-	LDFLAGS="$(TARGET_LDFLAGS) -Wl,--gc-sections -nodefaultlibs -lc" \
-	V=1
 
 define Package/$(PKG_NAME)/install
 	$(INSTALL_DIR) $(1)/usr/sbin
