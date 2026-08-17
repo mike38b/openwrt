@@ -10,7 +10,7 @@
 +		#size-cells = <0>;
 +		compatible = "marvell,88e6176";
 +		status = "okay";
-+		reg = <0x10>;
++		reg = <0x10 0>;
 +
 +		mii-bus = <&mdio>;
 +		cpu-port-0 = <5>;
@@ -49,7 +49,7 @@
  
 --- a/arch/arm/boot/dts/marvell/armada-xp-linksys-mamba.dts
 +++ b/arch/arm/boot/dts/marvell/armada-xp-linksys-mamba.dts
-@@ -216,6 +216,16 @@
+@@ -216,6 +216,15 @@
  		compatible = "pwm-fan";
  		pwms = <&gpio0 24 4000>;
  	};
@@ -57,7 +57,6 @@
 +	mvsw61xx {
 +		compatible = "marvell,88e6172";
 +		status = "okay";
-+		reg = <0x10>;
 +
 +		mii-bus = <&mdio>;
 +		cpu-port-0 = <5>;
@@ -66,7 +65,7 @@
  };
  
  &pciec {
-@@ -362,6 +372,7 @@
+@@ -362,6 +371,7 @@
  	status = "okay";
  
  	ethernet-switch@0 {
@@ -76,7 +75,7 @@
  
 --- a/drivers/net/phy/Kconfig
 +++ b/drivers/net/phy/Kconfig
-@@ -111,6 +111,10 @@ config IP17XX_PHY
+@@ -116,6 +116,10 @@ config IP17XX_PHY
  	tristate "Driver for IC+ IP17xx switches"
  	select SWCONFIG
  
@@ -89,7 +88,7 @@
  	select SWCONFIG
 --- a/drivers/net/phy/Makefile
 +++ b/drivers/net/phy/Makefile
-@@ -34,6 +34,7 @@ ar8xxx-y			+= ar8216.o
+@@ -28,6 +28,7 @@ ar8xxx-y			+= ar8216.o
  ar8xxx-y			+= ar8327.o
  obj-$(CONFIG_SWCONFIG_B53)	+= b53/
  obj-$(CONFIG_IP17XX_PHY)	+= ip17xx.o
